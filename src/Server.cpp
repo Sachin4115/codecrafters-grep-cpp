@@ -26,6 +26,12 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
                 match = pattern.substr(c+1,s-2).find_first_of(input_line[in]) != std::string::npos;
             }
             c=e;
+        }else if(pattern[c]=='+'){
+            char p = pattern[c-1];
+            while(input_line[in++]==p){
+                match = match_here(in,input_line,pattern.substr(c+1));
+                if(match) return match;
+            }
         }else{
             match = pattern[c] == input_line[in];
         }
