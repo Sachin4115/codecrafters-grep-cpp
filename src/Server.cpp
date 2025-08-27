@@ -15,7 +15,7 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
             if(isalnum(p) || p == '_') return 1;
         }
         return 0;
-    }else if(pattern.size()>2 && *pattern.begin() == '[' && *pattern.end() == ']'){
+    }else if(pattern.size()>2 && *pattern.begin() == '[' && *(pattern.end()-1) == ']'){
         return input_line.find_first_of(pattern.substr(1,pattern.size()-2)) != std::string::npos;
     }else {
         throw std::runtime_error("Unhandled pattern " + pattern);
