@@ -6,7 +6,7 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
         return input_line.find(pattern) != std::string::npos;
     }
     else if(pattern == "\\d"){
-        for(char p:pattern){
+        for(char p:input_line){
             if(isdigit(p)) return 1;
         }
         return 0;
