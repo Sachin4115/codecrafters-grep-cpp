@@ -31,7 +31,7 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
         }else if(pattern[c]=='+'){
             char p = pattern[c-1];
             size_t tempIn = in;
-            while(input_line[tempIn++]==p){
+            while(input_line[tempIn++]==p || (p=='.' && tempIn<input_line.size())){
                 match = match_here(tempIn,input_line,pattern.substr(c+1));
                 if(match) return match;
             }
