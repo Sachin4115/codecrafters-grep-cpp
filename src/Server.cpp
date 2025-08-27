@@ -8,7 +8,9 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
             match = pattern[c]=='$';
             break;
         }
-        if(pattern[c]=='\\'){
+        if(pattern[c]=='.'){
+            continue;
+        }else if(pattern[c]=='\\'){
             if(pattern[c+1]=='d')
                 match = isdigit(input_line[in]);
             else if(pattern[c+1]=='w')
