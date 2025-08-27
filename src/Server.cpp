@@ -28,11 +28,13 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
             c=e;
         }else if(pattern[c]=='+'){
             char p = pattern[c-1];
-            while(input_line[in++]==p){
-                match = match_here(in,input_line,pattern.substr(c+1));
+            size_t tempIn = in;
+            while(input_line[tempIn++]==p){
+                match = match_here(tempIn,input_line,pattern.substr(c+1));
                 if(match) return match;
             }
             match=1;
+            in--;
         }else{
             match = pattern[c] == input_line[in];
         }
