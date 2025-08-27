@@ -38,7 +38,7 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
             match=1;
             in--;
         }else if(pattern[c]=='(' && pattern.find('|',c) != std::string::npos){
-            std::string subpattern1= pattern.substr(c+1, pattern.find('|') - 1);
+            std::string subpattern1 = pattern.substr(c+1, pattern.find('|',c) - c - 1);
             std::string subpattern2 = pattern.substr(pattern.find('|',c) + 1, pattern.find(')',c) - pattern.find('|',c) - 1);
             return match_here(in,input_line, subpattern1) || match_here(in,input_line, subpattern2);
         }else{
