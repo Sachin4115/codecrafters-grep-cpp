@@ -37,12 +37,10 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
             }
             match=1;
             in--;
-        }else if(pattern[c]=='('){
-            size_t e = pattern.find_first_of(')',c);
-            size_t alt = pattern.find_first_of('|',c);
-            if(alt==std::string::npos) return match_here(in,input_line, pattern.substr(c+1,e-c-2) + pattern.substr(e+1));
-            match = match_here(in,input_line,pattern.substr(c+1,alt-c-1)+pattern.substr(e+1)) || match_here(in,input_line,"(" + pattern.substr(alt+1,e-alt)+pattern.substr(e+1));
-            return match;
+        }else if(pattern[c]=='(' && pattern.find('|',c) != std::string::npos){
+            std::string subpattern1= pattern.substr(c+1, pattern.find('|') - 1);
+            std::string subpattern2 = pattern.substr(pattern.find('|',c) + 1, pattern.find(')',c) - pattern.find('|',c) - 1);
+            return match_here(in,input_line, subpattern1) || match_here(in,input_line, subpattern2);
         }else{
             match = pattern[c] == input_line[in];
         }
