@@ -41,7 +41,11 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
             std::string subpattern1 = pattern.substr(c+1, pattern.find('|',c) - c - 1);
             std::string subpattern2 = pattern.substr(pattern.find('|',c) + 1, pattern.find(')',c) - pattern.find('|',c) - 1);
             return match_here(in,input_line, subpattern1) || match_here(in,input_line, subpattern2);
-        }else{
+        }else if(pattern[c]=='(' || pattern[c]==')'){
+            in--;
+            continue;
+        }
+        else{
             match = pattern[c] == input_line[in];
         }
         if(c+1<pattern.size() && pattern[c+1]=='?'){
