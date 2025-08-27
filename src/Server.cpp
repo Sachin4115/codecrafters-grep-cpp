@@ -41,7 +41,7 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
             size_t e = pattern.find_first_of(')',c);
             size_t s = e-c+1;
             size_t alt = pattern.find_first_of('|',c);
-            match = match_here(in,input_line,pattern.substr(c+1,alt-c-1)+pattern.substr(e+1)) || match_here(in,input_line,pattern.substr(alt+1,e-alt-1)+pattern.substr(e+1));
+            match = match_here(in,input_line,pattern.substr(c+1,alt-c-1)+pattern.substr(e+1)) || match_here(in,input_line,"(" + pattern.substr(alt+1,e-alt)+pattern.substr(e+1));
             return match;
         }else{
             match = pattern[c] == input_line[in];
