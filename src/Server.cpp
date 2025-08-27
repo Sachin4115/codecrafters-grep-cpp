@@ -16,6 +16,9 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
         }
         return 0;
     }else if(pattern.size()>2 && *pattern.begin() == '[' && *(pattern.end()-1) == ']'){
+        if(pattern[1]=='^'){
+            input_line.find_first_not_of(pattern.substr(2,pattern.size()-3)) != std::string::npos;
+        }
         return input_line.find_first_of(pattern.substr(1,pattern.size()-2)) != std::string::npos;
     }else {
         throw std::runtime_error("Unhandled pattern " + pattern);
