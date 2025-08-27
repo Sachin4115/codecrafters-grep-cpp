@@ -1,39 +1,45 @@
 #include <iostream>
 #include <string>
 
-bool match_pattern(const std::string& input_line, const std::string& pattern) {
-    for(size_t i=0;i<input_line.size(); ++i){
-        bool match=1;
-        size_t in = i;
-        for(size_t c=0 ; c<pattern.size(); ++c, ++in){
-            if(in==input_line.size()){
-                match = 0;
-                break;
-            }
-            if(pattern[c]=='\\'){
-                if(pattern[c+1]=='d')
-                    match = isdigit(input_line[in]);
-                else if(pattern[c+1]=='w')
-                    match = (isalnum(input_line[in]) | input_line[in] == '_');
-                else
-                    throw std::runtime_error("Unhandled pattern " + pattern);
-                ++c;
-            }else if(pattern[c]=='['){
-                size_t e = pattern.find(']',c);
-                size_t s = e-c+1;
-
-                if(pattern[c+1]=='^'){
-                    match = pattern.substr(c+2,s-3).find_first_of(input_line[in]) == std::string::npos;
-                }else{
-                    match = pattern.substr(c+1,s-2).find_first_of(input_line[in]) != std::string::npos;
-                }
-                c=e;
-            }else{
-                match = pattern[c] == input_line[in];
-            }
-            if(!match) break;
+bool match_here(std::size_t in ,const std::string& input_line, const std::string& pattern){
+    bool match=1;
+    for(size_t c=0 ; c<pattern.size(); ++c, ++in){
+        if(in==input_line.size()){
+            match = 0;
+            break;
         }
-        if(match) return 1;
+        if(pattern[c]=='\\'){
+            if(pattern[c+1]=='d')
+                match = isdigit(input_line[in]);
+            else if(pattern[c+1]=='w')
+                match = (isalnum(input_line[in]) | input_line[in] == '_');
+            else
+                throw std::runtime_error("Unhandled pattern " + pattern);
+            ++c;
+        }else if(pattern[c]=='['){
+            size_t e = pattern.find(']',c);
+            size_t s = e-c+1;
+
+            if(pattern[c+1]=='^'){
+                match = pattern.substr(c+2,s-3).find_first_of(input_line[in]) == std::string::npos;
+            }else{
+                match = pattern.substr(c+1,s-2).find_first_of(input_line[in]) != std::string::npos;
+            }
+            c=e;
+        }else{
+            match = pattern[c] == input_line[in];
+        }
+        if(!match) break;
+    }
+    return match;
+}
+
+bool match_pattern(const std::string& input_line, const std::string& pattern) {
+    if(pattern[0]=='^')
+        return match_here(0, input_line, pattern.substr(1));
+    for(size_t i=0;i<input_line.size(); ++i){
+        if(match_here(i, input_line, pattern))
+            return 1;
     }
     return 0;
 }
