@@ -14,7 +14,6 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
                     match = (isalnum(input_line[in]) | input_line[in] == '_');
                 else
                     throw std::runtime_error("Unhandled pattern " + pattern);
-                if(!match) break;
                 ++c;
             }else if(pattern[c]=='['){
                 size_t e = pattern.find(']',c);
@@ -25,9 +24,11 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
                 }else{
                     match = pattern.substr(c+1,s-2).find_first_of(input_line[in]) != std::string::npos;
                 }
-                if(!match) break;
                 c=e;
+            }else{
+                match = pattern[c] == input_line[in];
             }
+            if(!match) break;
         }
         if(match) return 1;
     }
