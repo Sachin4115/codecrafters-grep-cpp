@@ -38,6 +38,13 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
         }else{
             match = pattern[c] == input_line[in];
         }
+        if(c+1<pattern.size() && pattern[c+1]=='?'){
+            if(!match){
+                match=1;
+                in--;
+            }
+            c++;
+        }
         if(!match) break;
     }
     return match;
