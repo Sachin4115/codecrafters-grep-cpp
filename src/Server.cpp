@@ -1,5 +1,4 @@
 #include <iostream>
-#include <set>
 #include <string>
 
 bool match_pattern(const std::string& input_line, const std::string& pattern) {
@@ -16,14 +15,8 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
             if(isalnum(p) || p == '_') return 1;
         }
         return 0;
-    }else if(pattern[0] == '['){
-        std::set<char> dic;
-        for(size_t i=1; i<pattern.size()-1 ; ++i)
-            dic.insert(pattern[i]);
-        for(char p:input_line)
-            if(dic.find(p)!=dic.end())
-                return 1;
-        return 0;
+    }else if(pattern.size()>2 && *pattern.begin() == '[' && *pattern.end() == ']'){
+        return input_line.find_first_of(pattern.substr(1,pattern.size()-2)) != std::string::npos;
     }else {
         throw std::runtime_error("Unhandled pattern " + pattern);
     }
