@@ -5,7 +5,7 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
     bool match=1;
     for(size_t c=0 ; c<pattern.size(); ++c, ++in){
         if(in==input_line.size()){
-            match = 0;
+            match = pattern[c]=='$';
             break;
         }
         if(pattern[c]=='\\'){
