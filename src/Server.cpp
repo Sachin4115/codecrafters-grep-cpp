@@ -7,12 +7,12 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
     }
     else if(pattern == "\\d"){
         for(char p:input_line){
-            if(isdigit(p) || p=='_') return 1;
+            if(isdigit(p)) return 1;
         }
         return 0;
     }else if(pattern == "\\w"){
         for(char p:input_line){
-            if(isalnum(p)) return 1;
+            if(isalnum(p) || p == '_') return 1;
         }
         return 0;
     }else {
