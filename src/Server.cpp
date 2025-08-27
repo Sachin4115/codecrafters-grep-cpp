@@ -6,7 +6,10 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
         bool match=1;
         size_t in = i;
         for(size_t c=0 ; c<pattern.size(); ++c, ++in){
-            if(in==input_line.size()) break;
+            if(in==input_line.size()){
+                match = 0;
+                break;
+            }
             if(pattern[c]=='\\'){
                 if(pattern[c+1]=='d')
                     match = isdigit(input_line[in]);
