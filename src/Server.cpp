@@ -2,27 +2,36 @@
 #include <string>
 
 bool match_pattern(const std::string& input_line, const std::string& pattern) {
-    if (pattern.length() == 1) {
-        return input_line.find(pattern) != std::string::npos;
+    for(size_t i=0;i<input_line.size(); ++i){
+        bool match=1;
+        size_t in = i;
+        for(size_t c=0 ; c<pattern.size(); ++c, ++in){
+            if(in==input_line.size()) break;
+            if(pattern[c]=='\\'){
+                if(pattern[c+1]=='d')
+                    match = isdigit(input_line[in]);
+                else if(pattern[c+1]=='w')
+                    match = (isalnum(input_line[in]) | input_line[in] == '_');
+                else
+                    throw std::runtime_error("Unhandled pattern " + pattern);
+                if(!match) break;
+                ++c;
+            }else if(pattern[c]=='['){
+                size_t e = pattern.find(']',c);
+                size_t s = e-c+1;
+
+                if(pattern[c+1]=='^'){
+                    match = pattern.substr(c+2,s-3).find_first_of(input_line[in]) == std::string::npos;
+                }else{
+                    match = pattern.substr(c+1,s-2).find_first_of(input_line[in]) != std::string::npos;
+                }
+                if(!match) break;
+                c=e;
+            }
+        }
+        if(match) return 1;
     }
-    else if(pattern == "\\d"){
-        for(char p:input_line){
-            if(isdigit(p)) return 1;
-        }
-        return 0;
-    }else if(pattern == "\\w"){
-        for(char p:input_line){
-            if(isalnum(p) || p == '_') return 1;
-        }
-        return 0;
-    }else if(pattern.size()>2 && *pattern.begin() == '[' && *(pattern.end()-1) == ']'){
-        if(pattern[1]=='^'){
-            return input_line.find_first_not_of(pattern.substr(2,pattern.size()-3)) != std::string::npos;
-        }
-        return input_line.find_first_of(pattern.substr(1,pattern.size()-2)) != std::string::npos;
-    }else {
-        throw std::runtime_error("Unhandled pattern " + pattern);
-    }
+    return 0;
 }
 
 int main(int argc, char* argv[]) {
