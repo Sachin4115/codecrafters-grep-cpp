@@ -32,6 +32,7 @@ bool match_here(std::size_t in ,const std::string& input_line, const std::string
                 match = match_here(in,input_line,pattern.substr(c+1));
                 if(match) return match;
             }
+            match=1;
         }else{
             match = pattern[c] == input_line[in];
         }
